@@ -8,7 +8,6 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  Legend,
 } from "recharts";
 import { AptInfo } from "@/lib/api";
 
@@ -18,7 +17,7 @@ interface SpecialSupplyChartProps {
 }
 
 export default function SpecialSupplyChart({ data, loading }: SpecialSupplyChartProps) {
-  // 지역별 공급세대 집계
+  // 지역별 총 공급세대 집계
   const regionMap: Record<string, number> = {};
   data.forEach((item) => {
     const region = item.SUBSCRPT_AREA_CODE_NM || "기타";
@@ -27,15 +26,18 @@ export default function SpecialSupplyChart({ data, loading }: SpecialSupplyChart
 
   const chartData = Object.entries(regionMap)
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 10)
+    .slice(0, 12)
     .map(([name, 공급세대]) => ({ name, 공급세대 }));
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-5">
       <h2 className="font-semibold text-slate-800 mb-1">지역별 공급세대 현황</h2>
-      <p className="text-xs text-slate-400 mb-4">지역별 총 공급세대수 (상위 10개)</p>
+      <p className="text-xs text-slate-400 mb-4">지역별 총 공급세대수</p>
       {loading ? (
-        <div className="h-64 flex items-center justify-center text-slate-400 text-sm">로딩 중...</div>
+        <div className="h-64 flex items-center justify-center text-slate-400 text-sm">
+          <div className="w-5 h-5 border-2 border-blue-400 border-t-transparent rounded-full animate-spin mr-2" />
+          로딩 중...
+        </div>
       ) : chartData.length === 0 ? (
         <div className="h-64 flex items-center justify-center text-slate-400 text-sm">데이터 없음</div>
       ) : (
@@ -48,7 +50,6 @@ export default function SpecialSupplyChart({ data, loading }: SpecialSupplyChart
               formatter={(value) => [`${Number(value).toLocaleString()}세대`, "공급세대"]}
               contentStyle={{ fontSize: 12 }}
             />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
             <Bar dataKey="공급세대" fill="#6366f1" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
