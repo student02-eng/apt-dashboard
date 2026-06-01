@@ -1,12 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #1e293b;
+  --primary: #4F46E5;
+  --primary-strong: #4338CA;
+  --primary-soft: #EEF0FF;
+  --primary-softer: #F5F6FF;
+  --ink: #17171C;
+  --gray-900: #1F2937;
+  --gray-700: #404756;
+  --gray-600: #6B7280;
+  --gray-500: #8B94A3;
+  --gray-400: #AEB5C0;
+  --line: #ECEEF1;
+  --line-soft: #F2F3F5;
+  --bg: #F4F5F7;
+  --card: #FFFFFF;
+  --hot: #F0445A;
+  --hot-soft: #FFECEE;
+  --up: #15B86A;
+  --up-soft: #E7F8EF;
+  --amber: #F6A609;
+  --amber-soft: #FFF5E0;
+  --blue: #2F6BFF;
+  --blue-soft: #EAF1FF;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 11px;
+  --shadow-card: 0 1px 2px rgba(23,23,28,.04), 0 6px 20px rgba(23,23,28,.05);
+  --shadow-pop: 0 12px 40px rgba(23,23,28,.16);
 }
 
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Pretendard", "Apple SD Gothic Neo", Arial, sans-serif;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
 }
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+::selection { background: var(--primary-soft); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #DCDFE4; border-radius: 99px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: #C7CBD2; }
+
+@keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes risePoint { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.fade-up { animation: fadeUp .45s cubic-bezier(.22,.61,.36,1) both; }

@@ -16,14 +16,19 @@ export interface AptInfo {
   PBLANC_NO: string;
   HOUSE_NM: string;
   HOUSE_SECD_NM: string;
+  HOUSE_DTL_SECD_NM: string;
   SUBSCRPT_AREA_CODE_NM: string;
   HSSPLY_ADRES: string;
   TOT_SUPLY_HSHLDCO: number;
   RCRIT_PBLANC_DE: string;
   PRZWNER_PRESNATN_DE: string;
+  RCEPT_BGNDE: string;
+  RCEPT_ENDDE: string;
   CNTRCT_CNCLS_BGNDE: string;
   CNTRCT_CNCLS_ENDDE: string;
   BSNS_MBY_NM: string;
+  CNSTRCT_ENTRPS_NM: string;
+  PBLANC_URL: string;
 }
 
 // ─── 경쟁률 (ApplyhomeInfoCmpetRtSvc) ───────────
